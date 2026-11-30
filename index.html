@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ thống theo dõi, đôn đốc thực hiện kết luận thanh tra</title>
+<meta name="description" content="Thanh tra Thành phố Hà Nội — Hệ thống theo dõi, đôn đốc thực hiện kết luận thanh tra">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b57d0'/%3E%3Cpath d='M14 26 32 15l18 11v3H14zM17 32h5v14h-5zm9 0h5v14h-5zm9 0h5v14h-5zm9 0h5v14h-5zM13 48h38v4H13z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  /* Trang vỏ: mở ứng dụng Google Apps Script phủ kín toàn bộ cửa sổ trình duyệt (mọi laptop, PC, điện thoại) */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #eef3fa; font-family: Arial, sans-serif; }
+  #ungdung { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #eef3fa; }
+  #cho { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #0b57d0; background: #eef3fa; z-index: 2; transition: opacity .3s; }
+  #cho .quay { width: 42px; height: 42px; border: 4px solid #c9d6ee; border-top-color: #0b57d0; border-radius: 50%; animation: q 1s linear infinite; }
+  @keyframes q { to { transform: rotate(360deg); } }
+  #loi { display: none; position: fixed; inset: 0; align-items: center; justify-content: center; background: #eef3fa; z-index: 3; padding: 20px; }
+  #loi div { max-width: 560px; background: #fff; border: 1px solid #ffb3ad; border-left: 5px solid #d32f2f; border-radius: 12px; padding: 18px 20px; color: #5f2120; line-height: 1.55; }
+</style>
+</head>
+<body>
+<!--
+  ============================================================================
+  CHỈ CẦN SỬA 1 DÒNG DƯỚI ĐÂY: dán đường link /exec của ứng dụng vào giữa hai dấu nháy.
+  Lấy link: Apps Script → Triển khai → Quản lý bản triển khai → sao chép "URL ứng dụng web".
+  ============================================================================
+-->
+<script>
+  var LINK_UNG_DUNG = "https://script.google.com/macros/s/AKfycbxjJGZ0fvhh4N7Qq8Y_HZR9_QpHLbyr5-lGVe7I1lxTtB2hPHoWzI218R7mR2AJp7x0/exec";
+</script>
+
+<div id="cho"><div class="quay"></div><div>Đang mở hệ thống theo dõi kết luận thanh tra...</div></div>
+<div id="loi"><div id="loiNoiDung"></div></div>
+<iframe id="ungdung" title="Hệ thống theo dõi, đôn đốc thực hiện kết luận thanh tra"
+        allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+
+<script>
+  (function () {
+    var link = String(LINK_UNG_DUNG || "").trim();
+    var hopLe = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec/.test(link);
+    if (!hopLe) {
+      document.getElementById("cho").style.display = "none";
+      document.getElementById("loi").style.display = "flex";
+      document.getElementById("loiNoiDung").innerHTML =
+        "<b>Chưa dán đúng đường link ứng dụng.</b><br>Mở tệp <b>index.html</b> trên GitHub (bấm biểu tượng bút ✏️), " +
+        "thay chữ <code>DAN_LINK_EXEC_VAO_DAY</code> bằng link dạng <code>https://script.google.com/macros/s/.../exec</code> " +
+        "rồi bấm <b>Commit changes</b>. Chờ 1–2 phút rồi tải lại trang này.";
+      return;
+    }
+    var khung = document.getElementById("ungdung");
+    khung.addEventListener("load", function () {
+      var c = document.getElementById("cho"); c.style.opacity = "0"; setTimeout(function () { c.style.display = "none"; }, 300);
+    });
+    khung.src = link;
+  })();
+</script>
+<noscript>
+  <p style="padding:20px">Trình duyệt đang tắt JavaScript. Hãy bật JavaScript để sử dụng hệ thống.</p>
+</noscript>
+</body>
+</html>
